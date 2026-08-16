@@ -9,18 +9,18 @@ export function Footer() {
             VENO <span className="text-brand-accent">FOUNDRY</span>
           </Link>
           <p className="text-brand-offwhite/60 text-sm">
-            Apps, games, and tools forged by Veno.
+            Apps, developer tools, and dark indie games forged by Veno.
           </p>
         </div>
         
         <div className="flex gap-6 text-sm font-medium">
-          <Link href="#apps" className="text-brand-offwhite/80 hover:text-brand-accent transition-colors">
-            Apps
+          <Link href="/#apps" className="text-brand-offwhite/80 hover:text-brand-accent transition-colors">
+            Apps & Tools
           </Link>
-          <Link href="#games" className="text-brand-offwhite/80 hover:text-brand-accent transition-colors">
+          <Link href="/#games" className="text-brand-offwhite/80 hover:text-brand-accent transition-colors">
             Games
           </Link>
-          <Link href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-brand-offwhite/80 hover:text-brand-accent transition-colors">
+          <Link href="https://github.com/Veno89" target="_blank" rel="noopener noreferrer" className="text-brand-offwhite/80 hover:text-brand-accent transition-colors">
             GitHub
           </Link>
         </div>

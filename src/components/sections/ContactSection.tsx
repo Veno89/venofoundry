@@ -24,23 +24,23 @@ export function ContactSection() {
               </SectionHeading>
               
               <div className="space-y-6 mt-8">
-                <a href="mailto:contact@venofoundry.example.com" className="flex items-center gap-4 text-brand-offwhite/80 hover:text-white group transition-colors">
+                <a href="mailto:contact@venofoundry.com" className="flex items-center gap-4 text-brand-offwhite/80 hover:text-white group transition-colors">
                   <div className="w-12 h-12 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center group-hover:border-brand-accent/50 group-hover:text-brand-accent transition-colors">
                     <Mail className="h-5 w-5" />
                   </div>
                   <div>
                     <h4 className="font-semibold">Email</h4>
-                    <span className="text-sm text-brand-offwhite/50">contact@venofoundry.example.com</span>
+                    <span className="text-sm text-brand-offwhite/50">contact@venofoundry.com</span>
                   </div>
                 </a>
                 
-                <a href="https://github.com/Veno89/venofoundry" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 text-brand-offwhite/80 hover:text-white group transition-colors">
+                <a href="https://github.com/Veno89" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 text-brand-offwhite/80 hover:text-white group transition-colors">
                   <div className="w-12 h-12 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center group-hover:border-brand-accent/50 group-hover:text-brand-accent transition-colors">
                     <Code2 className="h-5 w-5" />
                   </div>
                   <div>
                     <h4 className="font-semibold">GitHub</h4>
-                    <span className="text-sm text-brand-offwhite/50">View open source projects</span>
+                    <span className="text-sm text-brand-offwhite/50">github.com/Veno89</span>
                   </div>
                 </a>
               </div>
