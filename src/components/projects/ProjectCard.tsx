@@ -5,7 +5,7 @@ import { TagPill } from "@/components/ui/TagPill";
 import { Button } from "@/components/ui/Button";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Code2, Download } from "lucide-react";
+import { ArrowRight, Code2, Download, ExternalLink } from "lucide-react";
 
 interface ProjectCardProps {
   project: Project;
@@ -29,8 +29,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
               src={project.image} 
               alt={project.imageAlt || `${project.name} preview`} 
               fill 
-              className="object-cover group-hover:scale-105 transition-transform duration-500" 
+              className={project.imageFit === 'contain' ? 'object-contain' : 'object-cover group-hover:scale-105 transition-transform duration-500'}
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              unoptimized
             />
           </div>
         )}
@@ -77,6 +78,13 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </Button>
 
         <div className="flex items-center gap-2 ml-auto">
+          {project.links.demo && (
+            <Button variant="ghost" size="sm" asChild className="p-1 text-brand-offwhite/60 hover:bg-transparent hover:text-brand-accent" title={`Open ${project.name}`}>
+              <Link href={project.links.demo} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name}`}>
+                <ExternalLink className="h-4 w-4" />
+              </Link>
+            </Button>
+          )}
           {project.links.download && (
             <Button variant="ghost" size="sm" asChild className="p-1 text-brand-offwhite/60 hover:bg-transparent hover:text-brand-accent" title="Download Release">
               <Link href={project.links.download} target="_blank" rel="noopener noreferrer" aria-label={`Download ${project.name}`}>

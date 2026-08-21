@@ -102,9 +102,10 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
                   src={project.image} 
                   alt={project.imageAlt || `${project.name} preview`} 
                   fill 
-                  className="object-cover" 
+                  className={project.imageFit === 'contain' ? 'object-contain' : 'object-cover'}
                   sizes="(max-width: 1024px) 100vw, 400px"
                   priority
+                  unoptimized
                 />
               ) : (
                 <>

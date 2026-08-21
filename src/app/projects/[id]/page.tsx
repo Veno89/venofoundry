@@ -40,9 +40,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
               src={project.image} 
               alt={project.imageAlt || `${project.name} preview`} 
               fill 
-              className="object-cover" 
+              className={project.imageFit === 'contain' ? 'object-contain' : 'object-cover'}
               priority 
               sizes="(max-width: 1200px) 100vw, 900px"
+              unoptimized
             />
             <div className="absolute inset-0 bg-gradient-to-t from-brand-background via-brand-background/40 to-transparent opacity-90" />
             
@@ -89,6 +90,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
               <Button size="lg" asChild className="w-full">
                 <Link href={project.links.download} target="_blank" rel="noopener noreferrer">
                   <Download className="mr-2 h-5 w-5" /> Download Release
+                </Link>
+              </Button>
+            )}
+            {project.links.demo && (
+              <Button size="lg" asChild className="w-full">
+                <Link href={project.links.demo} target="_blank" rel="noopener noreferrer">
+                  <ExternalLink className="mr-2 h-5 w-5" /> Open Live App
                 </Link>
               </Button>
             )}

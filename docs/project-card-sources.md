@@ -2,7 +2,7 @@
 
 This document provides the authoritative source-of-truth mapping between Veno Foundry project repositories, documentation, technology stacks, and website project cards.
 
-Last Verified: 2026-08-16
+Last Verified: 2026-08-21
 
 ---
 
@@ -22,7 +22,7 @@ Last Verified: 2026-08-16
 * **Public Links**:
   - GitHub Repository: `https://github.com/Veno89/Vplayer`
   - Releases / Downloads: `https://github.com/Veno89/Vplayer/releases`
-* **Visual Asset**: `public/images/vplayer.png` (Project UI preview)
+* **Visual Asset**: `public/images/vplayer.png` (User-supplied VPlayer application screenshot.)
 * **Known Discrepancies**: The README title is "VPlayer" and package is `vplayer`; previously presented with generic placeholder text. Reconciled with factual audio engine and multi-window metadata.
 
 ---
@@ -31,15 +31,15 @@ Last Verified: 2026-08-16
 * **Project Name**: Vmenu
 * **Repository**: `https://github.com/Veno89/Vmenu` (Private)
 * **Website Slug / ID**: `vmenu`
-* **Category**: Windows Application (Start Menu & Quick Launcher)
+* **Category**: Windows Application (Start Menu & Quick Launch Window)
 * **Primary Source Documents**:
-  - `README.md` (Detailed Windows 11 Explorer hook architecture, multi-tier search engine, Launchy-style launcher)
+  - `README.md` (Detailed Windows 11 Explorer hook architecture, multi-tier search engine, Quick Launch window, optional web-search and Steam surfaces)
   - `docs/architecture.md`, `docs/runtime-and-security-hardening.md`, `docs/ROADMAP.md`
   - `package.json` (v1.1.0) & `src-tauri/Cargo.toml`
 * **Status Source**: Under active private development with native Explorer DLL hooks and internal validation suites. Standardized status: `Active Development`.
 * **Technology Source**: Rust, Tauri, Next.js, React, TypeScript, Windows Shell COM APIs (`IShellLinkW`, `IPersistFile`), Tailwind CSS.
 * **Public Links**: None (Repository is private; no public download link is published).
-* **Visual Asset**: Styled fallback with project accent.
+* **Visual Asset**: `public/images/vmenu.png` (User-supplied Vmenu application screenshot.)
 * **Known Discrepancies**: Previously listed as a generic "Prototype" with `#` dead links. Reconciled with detailed native integration and search provider architecture.
 
 ---
@@ -75,7 +75,8 @@ Last Verified: 2026-08-16
 * **Technology Source**: React 18, TypeScript, Vite, `pdf-lib`, `pdfjs-dist`, `@dnd-kit/core`, `@dnd-kit/sortable`, Zustand, Tailwind CSS.
 * **Public Links**:
   - GitHub Repository: `https://github.com/Veno89/VViewer`
-* **Visual Asset**: Neutral styled project fallback.
+  - Live App: `https://vviewerpdf.netlify.app/`
+* **Visual Asset**: `public/images/vviewer.png` (User-supplied VViewer application screenshot.)
 * **Known Discrepancies**: Was previously missing entirely from the website. Added as a verified public tool.
 
 ---
@@ -86,13 +87,13 @@ Last Verified: 2026-08-16
 * **Website Slug / ID**: `skolskribenten`
 * **Category**: Web Application (Educational Workflow SaaS)
 * **Primary Source Documents**:
-  - `README.md` (Swedish teacher workspace, client/server PII scrubbing, lesson planning, Claude AI)
+  - `README.md` (Swedish teacher workspace, browser-side name controls, server-side sensitive-content checks, lesson planning, Claude AI)
   - `package.json` (Next.js 14, Supabase, Stripe, Claude API)
   - `docs/roadmap.md`, `docs/ai-governance.md`, `docs/done.md`
 * **Status Source**: Advanced MVP / controlled-pilot stage with live planning workspace and Supabase Auth. Standardized status: `Active Development`.
 * **Technology Source**: Next.js 14 App Router, TypeScript, Tailwind CSS, Supabase (Auth & Postgres), Stripe, Anthropic Claude API, Zod.
 * **Public Links**: None (Private repository).
-* **Visual Asset**: `public/images/skolskribenten.png`
+* **Visual Asset**: `public/images/skolskribenten.png` (Captured from the local Next.js application on 2026-08-20.)
 * **Known Discrepancies**: Was previously missing from the website. Added as a verified private SaaS project.
 
 ---
@@ -109,7 +110,7 @@ Last Verified: 2026-08-16
 * **Status Source**: Advanced MVP with multi-tenant architecture, booking, and document modules. Standardized status: `In Development`.
 * **Technology Source**: Next.js, React, TypeScript, Prisma ORM, PostgreSQL, Stripe, Nodemailer, Tailwind CSS.
 * **Public Links**: None (Private repository).
-* **Visual Asset**: `public/images/kvarterio.png`
+* **Visual Asset**: `public/images/kvarterio.png` (Captured from the local Next.js application on 2026-08-20.)
 * **Known Discrepancies**: Was previously missing from the website. Added as an active SaaS project.
 
 ---
@@ -162,7 +163,7 @@ Last Verified: 2026-08-16
 * **Technology Source**: Phaser 3, TypeScript, Vite, Vitest, Supabase, Netlify Functions, Tailwind CSS.
 * **Public Links**:
   - GitHub Repository: `https://github.com/Veno89/limbotrials`
-* **Visual Asset**: `public/images/limbo-trials.png`
+* **Visual Asset**: `public/images/limbo-trials.png` (Captured from the local Vite game on 2026-08-20.)
 * **Known Discrepancies**: Previously confused under generic "Everlasting Oblivion" card. Disambiguated into its distinct arena survival product identity.
 
 ---
@@ -176,10 +177,10 @@ Last Verified: 2026-08-16
   - `README.md` (System-complete Limbo vertical-slice demo, Burden synergy, pure TS kernel)
   - `docs/demo-strategy.md`, `docs/roadmap.md`, `design.md`
   - `package.json` (Phaser 3, Zod, Vite, Vitest)
-* **Status Source**: Phases 0–9 complete with Limbo vertical slice demo targeting itch.io release. Standardized status: `In Development`.
+* **Status Source**: Phases 0–14 have complete implementation checkpoints for the system-complete, content-bounded Limbo vertical-slice demo targeting itch.io release. Standardized status: `In Development`.
 * **Technology Source**: TypeScript (pure domain kernel), Phaser 3 (presentation), Vite, Vitest, Zod.
 * **Public Links**: None (Private repository).
-* **Visual Asset**: `public/images/everlasting-oblivion.png`
+* **Visual Asset**: `public/images/everlasting-oblivion.png` (Captured from the local Vite game on 2026-08-20.)
 * **Known Discrepancies**: Previously conflated with other Everlasting Oblivion projects. Disambiguated into the dedicated extraction deckbuilder game.
 
 ---
@@ -196,7 +197,7 @@ Last Verified: 2026-08-16
 * **Status Source**: Phases 1–5 complete (floor routing, boss content, consumables, biome sound). Standardized status: `In Development`.
 * **Technology Source**: Phaser 3, TypeScript, Vite, Vitest, Playwright, Tailwind CSS.
 * **Public Links**: None (Private repository).
-* **Visual Asset**: `public/images/everlasting-oblivion-hub.png`
+* **Visual Asset**: `public/images/everlasting-oblivion-hub.png` (Captured from the local Vite game on 2026-08-20.)
 * **Known Discrepancies**: Reconciled as the full top-down action roguelike dungeon crawler with town hub.
 
 ---

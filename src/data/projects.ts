@@ -31,6 +31,7 @@ export interface Project {
   featured: boolean;
   image?: string;
   imageAlt?: string;
+  imageFit?: 'cover' | 'contain';
   accent?: string;
   sortOrder?: number;
 }
@@ -46,7 +47,7 @@ export const projects: Project[] = [
     shortDescription: 'A fast, lightweight native desktop music player with gapless playback, 10-band EQ, smart playlists, and SQLite library management.',
     longDescription: 'VPlayer is a high-performance desktop music player and audio library manager built with Tauri 2, Rust, and React 19. It delivers gapless playback, crossfade, and EBU R128 ReplayGain normalization via Symphonia and Rodio. Features include a real-time FFT visualizer, 15 modular draggable windows, incremental folder scanning, MusicBrainz integration, and a flexible tag editor.',
     features: [
-      'Multi-format audio engine (FLAC, MP3, OGG, WAV, AAC, Opus) with gapless playback and ReplayGain normalization',
+      'Multi-format audio engine (FLAC, MP3, OGG, WAV, AAC, Opus, M4A) with gapless playback and ReplayGain normalization',
       '10-band equalizer with real-time DSP effects pipeline (reverb, echo, bass boost)',
       '15 modular draggable/resizable desktop windows, 8 layout presets, and custom theme editor',
       'Automated filesystem watching, incremental scanning, and SQLite library metadata indexing',
@@ -61,6 +62,7 @@ export const projects: Project[] = [
     },
     image: '/images/vplayer.png',
     imageAlt: 'VPlayer desktop audio player interface showing track list and spectrum visualizer',
+    imageFit: 'contain',
     featured: true,
     accent: '#6366f1',
     sortOrder: 1,
@@ -71,19 +73,23 @@ export const projects: Project[] = [
     type: 'App',
     category: 'Windows Application',
     status: 'Active Development',
-    shortDescription: 'A private, local-first Start menu replacement and Launchy-style quick launcher for 64-bit Windows 11 with multi-tier search.',
-    longDescription: 'Vmenu is a private, local-first Start menu and keyboard launcher for 64-bit Windows 11. It integrates with Windows Explorer via a native taskbar hook without altering system files or replacing the shell. Built on Tauri and Rust, it features Win32/UWP discovery, Launchy-style fast app launching (Ctrl+Alt+Space), launch frequency ranking, and custom Place rails.',
+    shortDescription: 'A private, local-first Start menu replacement for 64-bit Windows 11 with a Quick Launch window, multi-tier search, and optional floating web and Steam panels.',
+    longDescription: 'Vmenu is a private, local-first Start menu and keyboard launcher for 64-bit Windows 11. It integrates with Windows Explorer via a native taskbar hook without altering system files or replacing the shell. Built on Tauri and Rust, it features Win32/UWP discovery, a centered Quick Launch window (Ctrl+Alt+Space), launch frequency ranking, custom Place rails, and optional floating web-search and Steam library panels.',
     features: [
       'Native Windows Explorer taskbar integration via lightweight thread-specific hook DLL',
       'Deterministic multi-tier search with typo tolerance, acronym matching, and accent folding',
-      'Launchy-style centered quick launcher alongside a full customizable Start menu',
-      'Win32, Store, and UWP app discovery with nested folder trees and custom place rails',
+      'Centered Quick Launch window with independent configurable shortcut alongside a full customizable Start menu',
+      'Win32, Store, UWP, and packaged-app discovery with nested folder trees and user-managed shortcuts',
+      'Optional floating web-search bar and Steam library sidebar, both disabled by default for new profiles',
       'Local privacy-first architecture with zero background telemetry or cloud dependencies'
     ],
     tags: ['Tauri', 'Rust', 'Next.js', 'Windows COM', 'Desktop Launcher'],
     platforms: ['Windows 11 (64-bit)'],
     techStack: ['Rust', 'Tauri', 'Next.js', 'React', 'TypeScript', 'Windows Shell COM APIs', 'Tailwind CSS'],
     links: {},
+    image: '/images/vmenu.png',
+    imageAlt: 'Vmenu application launcher showing the search bar, places rail, and launcher controls',
+    imageFit: 'contain',
     featured: false,
     accent: '#3b82f6',
     sortOrder: 2,
@@ -94,13 +100,13 @@ export const projects: Project[] = [
     type: 'Tool',
     category: 'Developer Tool',
     status: 'Active Development',
-    shortDescription: 'A self-hosted single-node application platform for managing multi-service Git deployments, Docker builds, and managed PostgreSQL databases.',
-    longDescription: 'Vcloudrunner is a self-hosted single-node application platform monorepo designed to deliver a modern PaaS experience on one server. It handles multi-service Git repositories, BullMQ-backed Docker container builds, live SSE deployment streaming, managed PostgreSQL provisioning with credential rotation, and custom domain routing via Caddy.',
+    shortDescription: 'A self-hosted, single-node application platform for deploying multi-service Git repositories to Docker with managed PostgreSQL, health controls, and an operations dashboard.',
+    longDescription: 'Vcloudrunner is a self-hosted, single-node application platform monorepo designed to deliver a modern PaaS experience on one server. It handles multi-service Git repositories, BullMQ-backed Docker builds, live SSE deployment logs, managed PostgreSQL provisioning, and custom-domain routing via Caddy. The dashboard includes account sign-in, project membership, deployment lifecycle controls, encrypted environment variables, and managed database health and credential rotation.',
     features: [
-      'Multi-service project deployment (up to 12 services) from Git with live SSE build logs and rollbacks',
-      'Managed PostgreSQL resource provisioning with runtime health checks and credential rotation',
-      'Automatic reverse proxy and custom domain TLS lifecycle management via Caddy',
-      'Encrypted environment variable storage with bulk .env import and export capabilities'
+      'Deploy up to 12 services per repository with live SSE logs, redeploy, and rollback controls',
+      'Per-service Docker health checks, restart policies, resource settings, and API/worker status visibility',
+      'Managed PostgreSQL with generated credentials, linked-service injection, runtime checks, rotation, and recovery tracking',
+      'Session-backed account access, project membership, scoped API tokens, and encrypted .env import and export'
     ],
     tags: ['Fastify', 'Next.js', 'Docker', 'PostgreSQL', 'Redis', 'BullMQ', 'Caddy'],
     platforms: ['Linux / Docker (Self-Hosted)'],
@@ -120,20 +126,24 @@ export const projects: Project[] = [
     type: 'Tool',
     category: 'Web Application',
     status: 'Public Beta',
-    shortDescription: 'A private, client-side PDF manipulation tool and editor that merges, reorders, searches, and exports documents entirely in the browser.',
-    longDescription: 'VViewer is a zero-telemetry, client-side PDF document editor built with React, TypeScript, pdf-lib, and pdfjs-dist. All document operations—merging, reordering thumbnails with drag-and-drop, rotating, page-range extraction, and in-document full-text search—run strictly locally in the browser with full offline PWA support.',
+    shortDescription: 'A client-side PDF editor that merges, reorders, searches, and exports documents locally in the browser, with no uploads, accounts, or telemetry.',
+    longDescription: 'VViewer is a browser-based PDF editor built with React, TypeScript, pdf-lib, and pdfjs-dist. All document processing happens locally in the browser: no uploads, accounts, or telemetry. It merges PDFs, reorders multi-selected thumbnails with drag-and-drop, rotates or deletes pages, extracts typed page ranges, searches embedded text, restores sessions, and exports or prints the resulting document with baseline PWA support.',
     features: [
-      'Client-side PDF merging, page reordering, rotation, deletion, and typed range extraction',
-      'In-browser full-text search across document pages with highlights and snippet previews',
-      'Session restoration, timeline snapshots, and direct client-side PDF generation and printing',
-      'Zero server uploads or telemetry for complete document privacy, installable as a PWA'
+      'Merge PDFs, reorder and multi-select page thumbnails, rotate or delete pages, and extract typed ranges',
+      'Undo and redo page-structure changes, sort or dedupe pages, and extract odd or even pages',
+      'Search, highlight, and copy embedded PDF text with result navigation and snippets',
+      'Export profiles, printing, session restoration, timeline snapshots, privacy controls, and baseline PWA support'
     ],
     tags: ['React 18', 'TypeScript', 'pdf-lib', 'pdfjs-dist', 'PWA', 'Client-Side'],
     platforms: ['Browser (Web / PWA)'],
     techStack: ['React 18', 'TypeScript', 'Vite', 'pdf-lib', 'pdfjs-dist', '@dnd-kit', 'Zustand', 'Tailwind CSS'],
     links: {
       github: 'https://github.com/Veno89/VViewer',
+      demo: 'https://vviewerpdf.netlify.app/',
     },
+    image: '/images/vviewer.png',
+    imageAlt: 'VViewer PDF editor showing document pages, search, and editing controls',
+    imageFit: 'contain',
     featured: false,
     accent: '#10b981',
     sortOrder: 4,
@@ -145,12 +155,12 @@ export const projects: Project[] = [
     category: 'Web Application',
     status: 'Active Development',
     shortDescription: 'A privacy-first workspace for Swedish educators to draft school documentation, plan curriculum-aligned lessons, and receive assisted AI drafting.',
-    longDescription: 'Skolskribenten is a Next.js 14 SaaS application designed for Swedish teachers. It streamlines incident reports, learning logs, and curriculum checklist planning. Built with a defensive privacy architecture, all notes are scrubbed of Swedish personal names and PII in the browser before AI processing via Claude.',
+    longDescription: 'Skolskribenten is a Next.js 14 SaaS workspace designed for Swedish teachers. It streamlines incident reports, learning logs, and curriculum checklist planning with browser-side name and identifier controls plus server-side sensitive-content checks before AI generation. Drafting source notes and generated output are intentionally not stored as generation history, while planning sync and support are explicit storage flows.',
     features: [
-      'Client and server-side personal data scrubbing for Swedish names and identifiers prior to AI generation',
-      'Curriculum checklist lesson planning with cloud synchronization and gap analysis',
-      'Drafting station for incident reports, learning logs, Unikum-ready summaries, and weekly letters',
-      'Supabase authentication, Stripe subscription billing, and teacher preference defaults'
+      'Browser-side name and identifier controls paired with server-side sensitive-content checks before AI drafting',
+      'Curriculum checklist lesson planning with cloud synchronization, conflict handling, and gap analysis',
+      'Drafting station for incident reports, learning logs, Unikum-ready summaries, weekly letters, and local draft recovery',
+      'Supabase authentication, Stripe recurring and one-time billing, teacher preferences, and account-data controls'
     ],
     tags: ['Next.js 14', 'TypeScript', 'Supabase', 'Claude AI', 'Stripe', 'Tailwind CSS'],
     platforms: ['Web (SaaS)'],
@@ -244,12 +254,12 @@ export const projects: Project[] = [
     category: 'Browser Game',
     status: 'Prototype',
     shortDescription: 'A fast-paced browser arena survival roguelite featuring 25 auto-weapons with evolutions, 16 enemy types, and an escalating 15-minute trial.',
-    longDescription: 'Everlasting Oblivion: Limbo Trial is a browser-playable dark fantasy arena roguelite built with Phaser 3, TypeScript, and Vite. Players battle through an escalating 15-minute trial in Limbo, evolving 25 auto-weapons, gathering cursed relics, conquering elite waves and the multi-phase Limbo Warden, and submitting scores to a Supabase leaderboard.',
+    longDescription: 'Everlasting Oblivion: Limbo Trial is a browser-playable dark fantasy arena roguelite built with Phaser 3, TypeScript, and Vite. Players battle through an escalating 15-minute trial in Limbo, assemble a five-weapon build from 25 evolving auto-weapons, gather cursed relics, conquer elite waves and the multi-phase Limbo Warden, then carry browser-local permanent progression into later runs.',
     features: [
       'Three playable condemned souls with distinct starter weapons and upgrade synergies',
       '25 auto-weapons with explicit level-7 evolutions and specialized upgrade branches',
       '16 enemy archetypes with adaptive threat scaling and a 3-phase Limbo Warden boss',
-      'Run-only relics, blood shrines, deterministic balance lab, and online Supabase leaderboard'
+      'Five-weapon builds, run-only relics, blood shrines, local permanent progression, and online Supabase leaderboard'
     ],
     tags: ['Phaser 3', 'TypeScript', 'Vite', 'Roguelite', 'Arena Survival', 'Supabase'],
     platforms: ['Browser (Web)'],
@@ -270,7 +280,7 @@ export const projects: Project[] = [
     category: 'Roguelike Deckbuilder',
     status: 'In Development',
     shortDescription: 'A dark-fantasy extraction deckbuilder about carrying dangerous, valuable Burdens deeper through the nine circles of Hell.',
-    longDescription: 'Everlasting Oblivion: Descent is a dark-fantasy extraction deckbuilder built with TypeScript and Phaser 3. Centred on a vertical-slice Limbo expedition, it features pure TypeScript deterministic combat rules, dual-form transformations, Burden risk/reward management, skippable card/relic rewards, and persistent meta-progression across runs.',
+    longDescription: 'Everlasting Oblivion: Descent is a system-complete, content-bounded vertical-slice demo of a dark-fantasy extraction deckbuilder. Players conduct a Limbo expedition using a deterministic pure TypeScript combat kernel with Phaser 3 presentation, making deliberate choices around dual forms, Damnation, Burdens, skippable rewards, and what to extract. Reliquary extraction is the first release endpoint; future circles are inspectable but intentionally unavailable until their content exists.',
     features: [
       'Deterministic pure TypeScript combat kernel strictly separated from Phaser presentation',
       'Expedition route planning with visible threat scaling, typed events, and Fading Names circle law',
