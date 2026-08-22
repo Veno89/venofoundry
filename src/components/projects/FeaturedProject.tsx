@@ -1,121 +1,106 @@
 import * as React from "react";
-import { Project } from "@/data/projects";
+import { getPrimaryMedia, getProjectDetailHref, getProjectExternalActions, type Project } from "@/data/projects";
 import { StatusBadge } from "@/components/ui/StatusBadge";
+import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
 import { TagPill } from "@/components/ui/TagPill";
 import { Button } from "@/components/ui/Button";
 import Link from "next/link";
 import Image from "next/image";
-import { PlayCircle, ArrowRight, Download, Code2 } from "lucide-react";
+import { ArrowRight, Code2, Download, ExternalLink } from "lucide-react";
 
 interface FeaturedProjectProps {
   project: Project;
 }
 
+function ActionIcon({ kind }: { kind: "download" | "demo" | "source" | "site" }) {
+  if (kind === "download") {
+    return <Download className="mr-2 h-4 w-4" />;
+  }
+
+  if (kind === "source") {
+    return <Code2 className="mr-2 h-4 w-4" />;
+  }
+
+  return <ExternalLink className="mr-2 h-4 w-4" />;
+}
+
 export function FeaturedProject({ project }: FeaturedProjectProps) {
-  const detailHref = project.type === 'Game' ? `/games/${project.id}` : `/projects/${project.id}`;
+  const detailHref = getProjectDetailHref(project);
+  const media = getPrimaryMedia(project);
+  const externalActions = getProjectExternalActions(project);
 
   return (
-    <div className="group relative rounded-2xl overflow-hidden border border-brand-border/50 glass-panel mb-8">
-      {/* Background glow and gradient */}
-      <div className="absolute inset-0 bg-gradient-to-r from-brand-surface via-brand-surface/95 to-brand-surface/60 z-10" />
-      <div 
-        className="absolute inset-y-0 right-0 w-full md:w-2/3 bg-brand-muted/10"
-        style={{ 
-          background: `linear-gradient(to left, ${project.accent ? project.accent + '25' : 'var(--color-brand-accent)20'}, transparent)`,
-          backgroundSize: 'cover'
-        }}
-      />
-      
-      {/* Content */}
-      <div className="relative z-20 p-8 md:p-12 flex flex-col lg:flex-row gap-8 items-center">
-        <div className="flex-1">
-          <div className="flex flex-wrap items-center gap-3 mb-4">
+    <article className="group overflow-hidden border border-brand-border bg-brand-surface/95">
+      <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.8fr)]">
+        <div className="p-7 md:p-10">
+          <div className="flex flex-wrap items-center gap-2">
             <StatusBadge status={project.status} />
-            <span className="text-xs uppercase tracking-wider text-brand-accent font-semibold">{project.category}</span>
-            {project.platforms && project.platforms[0] && (
-              <span className="text-xs font-mono text-brand-offwhite/50">• {project.platforms[0]}</span>
-            )}
+            <AvailabilityBadge availability={project.availability} />
+            <span className="text-xs font-mono font-semibold uppercase tracking-[0.12em] text-brand-ember">{project.category}</span>
           </div>
           
-          <h3 className="text-3xl md:text-5xl font-heading font-bold text-white mb-4">
+          <h3 className="mt-5 text-3xl font-heading font-bold text-white md:text-5xl">
             {project.name}
           </h3>
           
-          <p className="text-brand-offwhite/80 text-base md:text-lg mb-6 max-w-2xl leading-relaxed">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-brand-offwhite/85 md:text-lg">
             {project.shortDescription}
           </p>
 
-          {project.features && project.features.length > 0 && (
-            <ul className="mb-6 space-y-2 text-sm text-brand-offwhite/75 max-w-xl">
-              {project.features.slice(0, 3).map((feat, idx) => (
-                <li key={idx} className="flex items-start gap-2">
-                  <span className="text-brand-accent mt-0.5">✦</span>
-                  <span>{feat}</span>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-brand-offwhite/60">{project.availabilityDetail}</p>
+
+          {project.features.length > 0 && (
+            <ul className="mt-6 max-w-xl space-y-2 text-sm leading-relaxed text-brand-offwhite/75">
+              {project.features.slice(0, 3).map((feature) => (
+                <li key={feature} className="flex items-start gap-2">
+                  <span className="mt-1 text-brand-ember" aria-hidden="true">+</span>
+                  <span>{feature}</span>
                 </li>
               ))}
             </ul>
           )}
 
-          <div className="flex flex-wrap gap-2 mb-8">
-            {project.tags.map((tag) => (
+          <div className="mt-6 flex flex-wrap gap-2">
+            {project.tags.slice(0, 4).map((tag) => (
               <TagPill key={tag} className="bg-brand-surface/60 border-brand-border text-xs">
                 {tag}
               </TagPill>
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-4">
-            <Button asChild>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Button variant="secondary" asChild>
               <Link href={detailHref}>
-                Explore Project <ArrowRight className="ml-2 h-4 w-4" />
+                Read case study <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
-            {project.links.demo && (
-              <Button variant="outline" asChild>
-                <Link href={project.links.demo} target="_blank" rel="noopener noreferrer">
-                  <PlayCircle className="mr-2 h-4 w-4" /> Play Demo
-                </Link>
+            {externalActions.map((action, index) => (
+              <Button key={action.href} variant={index === 0 ? "outline" : "ghost"} asChild>
+                <a href={action.href} target="_blank" rel="noopener noreferrer">
+                  <ActionIcon kind={action.kind} /> {action.label}
+                </a>
               </Button>
-            )}
-            {project.links.download && (
-              <Button variant="outline" asChild>
-                <Link href={project.links.download} target="_blank" rel="noopener noreferrer">
-                  <Download className="mr-2 h-4 w-4" /> Download Release
-                </Link>
-              </Button>
-            )}
-            {project.links.github && (
-              <Button variant="ghost" asChild className="text-brand-offwhite/70 hover:text-white">
-                <Link href={project.links.github} target="_blank" rel="noopener noreferrer">
-                  <Code2 className="mr-2 h-4 w-4" /> Source Code
-                </Link>
-              </Button>
-            )}
+            ))}
           </div>
         </div>
 
-        {/* Visual Showcase */}
-        <div className="w-full lg:w-96 flex-shrink-0 flex justify-center items-center">
-           <div className="w-full aspect-video md:aspect-[4/3] rounded-xl bg-brand-background/60 border border-brand-border/50 flex items-center justify-center shadow-2xl relative overflow-hidden group-hover:border-brand-accent/40 transition-colors">
-              {project.image ? (
+        {media && (
+          <figure className="border-t border-brand-border bg-background/60 lg:border-l lg:border-t-0">
+            <div className="relative aspect-[4/3] min-h-[260px] overflow-hidden">
                 <Image 
-                  src={project.image} 
-                  alt={project.imageAlt || `${project.name} preview`} 
+                  src={media.src}
+                  alt={media.alt}
                   fill 
-                  className={project.imageFit === 'contain' ? 'object-contain' : 'object-cover'}
+                  className={media.fit === 'contain' ? 'object-contain p-5' : 'object-cover transition-transform duration-300 group-hover:scale-[1.02]'}
                   sizes="(max-width: 1024px) 100vw, 400px"
-                  priority
-                  unoptimized
                 />
-              ) : (
-                <>
-                  <div className="absolute inset-0 bg-brand-accent/5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                  <div className="font-heading font-bold text-2xl text-brand-offwhite/20 tracking-widest rotate-[-10deg]">{project.name}</div>
-                </>
-              )}
-           </div>
-        </div>
+            </div>
+            <figcaption className="border-t border-brand-border px-5 py-3 text-xs leading-relaxed text-brand-offwhite/60">
+              {media.kind}: {media.caption}
+            </figcaption>
+          </figure>
+        )}
       </div>
-    </div>
+    </article>
   );
 }

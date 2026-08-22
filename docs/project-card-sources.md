@@ -57,7 +57,7 @@ Last Verified: 2026-08-21
 * **Technology Source**: Fastify, Next.js App Router, TypeScript, Docker Engine, BullMQ, Redis, PostgreSQL 16, Drizzle ORM, Caddy reverse proxy.
 * **Public Links**:
   - GitHub Repository: `https://github.com/Veno89/Vcloudrunner`
-* **Visual Asset**: `public/images/vcloudrunner.png`
+* **Visual Asset**: `public/images/vcloudrunner.jpg`
 * **Known Discrepancies**: Previously listed with status "Concept" and `#` placeholder links despite a fully implemented Fastify/Next.js/BullMQ/Docker monorepo with 57 API endpoints. Reconciled to `Active Development`.
 
 ---

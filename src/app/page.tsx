@@ -3,77 +3,101 @@ import { ContactSection } from "@/components/sections/ContactSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
 import { FeaturedProject } from "@/components/projects/FeaturedProject";
-import { FadeIn } from "@/components/ui/FadeIn";
-import { getApps, getGames, getFeatured } from "@/data/projects";
+import { getAvailableNow, getInTheForge, getProjectDetailHref, getSourceAvailable, getFeatured, projectFamilies, projects } from "@/data/projects";
+import Link from "next/link";
 
 export default function Home() {
-  const apps = getApps();
-  const games = getGames();
   const featured = getFeatured();
+  const availableNow = getAvailableNow();
+  const sourceAvailable = getSourceAvailable();
+  const inTheForge = getInTheForge();
+  const everlastingOblivion = projects.filter((project) => project.projectFamily === "Everlasting Oblivion");
 
   return (
     <>
       <Hero />
       
-      <div className="container mx-auto px-4 space-y-32 py-20 relative z-10">
+      <div className="container relative z-10 mx-auto space-y-20 px-4 py-12 md:space-y-28 md:py-16">
         
-        {/* Featured Section */}
         {featured.length > 0 && (
-          <FadeIn>
-            <section id="featured">
-              <SectionHeading subtitle="Spotlight on active flagship applications and playable game prototypes.">
-                Featured Forge Projects
-              </SectionHeading>
-              <div className="space-y-8">
-                {featured.map((project) => (
-                  <FeaturedProject key={project.id} project={project} />
-                ))}
-              </div>
-            </section>
-          </FadeIn>
-        )}
-
-        {/* Apps & Tools Section */}
-        <FadeIn>
-          <section id="apps">
-            <SectionHeading subtitle="Desktop software, developer tools, and privacy-focused web platforms built to solve problems and streamline workflows.">
-              Apps & Tools
+          <section id="featured" className="scroll-mt-24" aria-labelledby="featured-heading">
+            <SectionHeading id="featured-heading" subtitle="Public betas, a live browser tool, and a source-available game systems demo.">
+              Featured work
             </SectionHeading>
-            <ProjectGrid projects={apps} />
-          </section>
-        </FadeIn>
-
-        {/* Games Section */}
-        <FadeIn>
-          <section id="games">
-            <SectionHeading subtitle="Action games, 3D combat tech demos, and dark-fantasy roguelikes forged with distinct gameplay depth.">
-              Games & Tech Demos
-            </SectionHeading>
-            <ProjectGrid projects={games} />
-          </section>
-        </FadeIn>
-
-        {/* About Section */}
-        <FadeIn>
-          <section id="about" className="glass-panel p-8 md:p-12 rounded-2xl relative overflow-hidden">
-            <div className="absolute inset-y-0 left-0 w-1/3 bg-brand-accent/5 blur-3xl rounded-full transform -translate-x-1/2" />
-            
-            <div className="relative z-10 max-w-3xl">
-              <SectionHeading>About Veno Foundry</SectionHeading>
-              <div className="space-y-6 text-brand-offwhite/80 text-lg leading-relaxed">
-                <p>
-                  Veno Foundry is the personal build-lab of Veno — a portfolio for desktop applications, developer infrastructure, web platforms, and indie game prototypes.
-                </p>
-                <p>
-                  The name reflects the idea of a digital forge: raw code, ideas, and architecture brought together, iterated upon, and hammered into software under one unified identity.
-                </p>
-                <p>
-                  Everything here is built with a focus on local performance, architectural integrity, and clean user experience.
-                </p>
-              </div>
+            <div className="space-y-6">
+              {featured.map((project) => (
+                <FeaturedProject key={project.id} project={project} />
+              ))}
             </div>
           </section>
-        </FadeIn>
+        )}
+
+        <section id="work" className="scroll-mt-24" aria-labelledby="work-heading">
+          <SectionHeading id="work-heading" subtitle="Every entry is grouped by what a visitor can do with it today. Type and current development status remain visible on each project.">
+            Browse all work
+          </SectionHeading>
+
+          <div className="space-y-14">
+            <section aria-labelledby="available-now-heading">
+              <h3 id="available-now-heading" className="font-heading text-2xl font-bold text-white">Available now</h3>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-brand-offwhite/65">Download a public Windows beta or open a live browser application.</p>
+              <div className="mt-6">
+                <ProjectGrid projects={availableNow} compact />
+              </div>
+            </section>
+
+            <section aria-labelledby="source-available-heading" className="border-t border-brand-border pt-10">
+              <h3 id="source-available-heading" className="font-heading text-2xl font-bold text-white">Source available</h3>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-brand-offwhite/65">Inspectable technical work with a public repository. Availability of source is not a claim of hosted access or a public release.</p>
+              <div className="mt-6">
+                <ProjectGrid projects={sourceAvailable} compact />
+              </div>
+            </section>
+
+            <section aria-labelledby="in-forge-heading" className="border-t border-brand-border pt-10">
+              <h3 id="in-forge-heading" className="font-heading text-2xl font-bold text-white">In development</h3>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-brand-offwhite/65">Private builds and internal case studies with no public installer, demo, or source destination claimed.</p>
+              <div className="mt-6">
+                <ProjectGrid projects={inTheForge} compact />
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section className="scroll-mt-24 border-y border-brand-border py-10 md:py-14" aria-labelledby="everlasting-oblivion-heading">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-ember">Project collection</p>
+          <h2 id="everlasting-oblivion-heading" className="mt-3 font-heading text-3xl font-bold text-white">{projectFamilies["Everlasting Oblivion"].name}</h2>
+          <p className="mt-4 max-w-3xl leading-relaxed text-brand-offwhite/75">{projectFamilies["Everlasting Oblivion"].description}</p>
+          <div className="mt-7 grid gap-4 md:grid-cols-3">
+            {everlastingOblivion.map((project) => (
+              <Link key={project.id} href={getProjectDetailHref(project)} className="group border-l-2 border-brand-muted pl-4 transition-colors hover:border-brand-ember focus-visible:border-brand-ember">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-ember">{project.category}</p>
+                <h3 className="mt-2 font-heading text-lg font-bold text-white group-hover:text-brand-ember">{project.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-brand-offwhite/65">{project.relationship}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section id="about" className="scroll-mt-24" aria-labelledby="about-heading">
+          <SectionHeading id="about-heading" subtitle="Veno Foundry is an independent build lab and portfolio, not a studio or a product company.">
+            How the work is made
+          </SectionHeading>
+          <div className="grid gap-8 border-t border-brand-border pt-8 md:grid-cols-3">
+            <div>
+              <h3 className="font-heading text-xl font-bold text-white">Useful systems first</h3>
+              <p className="mt-3 leading-relaxed text-brand-offwhite/70">The work focuses on desktop software, developer infrastructure, and game systems that solve concrete workflow or interaction problems.</p>
+            </div>
+            <div>
+              <h3 className="font-heading text-xl font-bold text-white">Local and privacy-conscious</h3>
+              <p className="mt-3 leading-relaxed text-brand-offwhite/70">Local behavior, explicit data boundaries, and understandable operating models are preferred when the product calls for them.</p>
+            </div>
+            <div>
+              <h3 className="font-heading text-xl font-bold text-white">Refined through iteration</h3>
+              <p className="mt-3 leading-relaxed text-brand-offwhite/70">Projects are kept honest about their state while their technical foundations, interaction details, and documentation continue to improve.</p>
+            </div>
+          </div>
+        </section>
 
       </div>
       

@@ -1,6 +1,7 @@
 import * as React from "react";
-import { Project } from "@/data/projects";
+import { getPrimaryMedia, getProjectDetailHref, getProjectPrimaryAction, type Project } from "@/data/projects";
 import { StatusBadge } from "@/components/ui/StatusBadge";
+import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
 import { TagPill } from "@/components/ui/TagPill";
 import { Button } from "@/components/ui/Button";
 import Link from "next/link";
@@ -9,98 +10,93 @@ import { ArrowRight, Code2, Download, ExternalLink } from "lucide-react";
 
 interface ProjectCardProps {
   project: Project;
+  compact?: boolean;
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
-  const detailHref = project.type === 'Game' ? `/games/${project.id}` : `/projects/${project.id}`;
+function ActionIcon({ kind }: { kind: "download" | "demo" | "source" | "site" }) {
+  if (kind === "download") {
+    return <Download className="mr-2 h-4 w-4" />;
+  }
+
+  if (kind === "source") {
+    return <Code2 className="mr-2 h-4 w-4" />;
+  }
+
+  return <ExternalLink className="mr-2 h-4 w-4" />;
+}
+
+export function ProjectCard({ project, compact = false }: ProjectCardProps) {
+  const detailHref = getProjectDetailHref(project);
+  const media = getPrimaryMedia(project);
+  const primaryAction = getProjectPrimaryAction(project);
 
   return (
-    <div className="group relative flex flex-col justify-between p-6 rounded-xl glass-panel transition-all duration-300 hover:border-brand-accent/50 hover:bg-brand-surface-hover hover:box-glow overflow-hidden">
-      {/* Accent glow on hover */}
-      <div 
-        className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500 pointer-events-none"
-        style={{ background: `radial-gradient(circle at 50% 0%, ${project.accent || 'var(--color-brand-accent)'}, transparent 70%)` }}
-      />
-
+    <article className="group relative flex h-full flex-col border border-brand-border bg-brand-surface/90 p-5 transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-brand-ember/60 hover:bg-brand-surface-hover">
       <div className="flex-1">
-        {project.image && (
-          <div className="relative w-full h-44 mb-4 rounded-lg overflow-hidden border border-brand-border/50 bg-brand-background/40">
+        {!compact && media && (
+          <figure className="mb-5">
+            <div className="relative aspect-[16/10] overflow-hidden border border-brand-border/70 bg-background/60">
             <Image 
-              src={project.image} 
-              alt={project.imageAlt || `${project.name} preview`} 
+              src={media.src}
+              alt={media.alt}
               fill 
-              className={project.imageFit === 'contain' ? 'object-contain' : 'object-cover group-hover:scale-105 transition-transform duration-500'}
+              className={media.fit === 'contain' ? 'object-contain p-2' : 'object-cover transition-transform duration-300 group-hover:scale-[1.02]'}
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              unoptimized
             />
-          </div>
+            </div>
+            <figcaption className="mt-2 text-xs leading-relaxed text-brand-offwhite/55">{media.kind}: {media.caption}</figcaption>
+          </figure>
         )}
 
-        <div className="flex justify-between items-start gap-2 mb-2">
-          <div>
-            <span className="text-[11px] font-mono uppercase tracking-wider text-brand-accent/90 block mb-1">
-              {project.category}
-            </span>
-            <h3 className="text-xl font-heading font-bold text-white group-hover:text-brand-accent transition-colors">
-              {project.name}
-            </h3>
-          </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-brand-ember">
+            {project.category}
+          </span>
           <StatusBadge status={project.status} />
+          <AvailabilityBadge availability={project.availability} />
         </div>
-        
-        <p className="text-brand-offwhite/80 text-sm mb-4 line-clamp-3 leading-relaxed">
+
+        <h3 className="mt-4 text-xl font-heading font-bold text-white transition-colors group-hover:text-brand-ember">
+          {project.name}
+        </h3>
+
+        <p className="mt-3 text-sm leading-relaxed text-brand-offwhite/80">
           {project.shortDescription}
         </p>
 
-        {project.features && project.features.length > 0 && (
-          <ul className="mb-4 space-y-1.5 text-xs text-brand-offwhite/70">
-            {project.features.slice(0, 2).map((feat, idx) => (
-              <li key={idx} className="flex items-start gap-1.5">
-                <span className="text-brand-accent mt-0.5">•</span>
-                <span className="line-clamp-1">{feat}</span>
+        {!compact && project.features.length > 0 && (
+          <ul className="mt-5 space-y-2 text-sm leading-relaxed text-brand-offwhite/70">
+            {project.features.slice(0, 2).map((feature) => (
+              <li key={feature} className="flex items-start gap-2">
+                <span className="mt-1 text-brand-ember" aria-hidden="true">+</span>
+                <span>{feature}</span>
               </li>
             ))}
           </ul>
         )}
 
-        <div className="flex flex-wrap gap-1.5 mb-6">
-          {project.tags.slice(0, 4).map((tag) => (
+        <div className="mt-5 flex flex-wrap gap-1.5">
+          {project.tags.slice(0, 3).map((tag) => (
             <TagPill key={tag} className="text-xs px-2 py-0.5">{tag}</TagPill>
           ))}
         </div>
       </div>
 
-      <div className="flex items-center gap-3 pt-4 border-t border-brand-border/50">
-        <Button variant="ghost" size="sm" asChild className="p-0 hover:bg-transparent hover:text-brand-accent group/btn">
-          <Link href={detailHref} aria-label={`View details for ${project.name}`}>
-            View Details <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
+      <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-brand-border/70 pt-4">
+        <Button variant="ghost" size="sm" asChild className="px-0 hover:bg-transparent hover:text-brand-ember group/btn">
+          <Link href={detailHref}>
+            Read case study <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
           </Link>
         </Button>
 
-        <div className="flex items-center gap-2 ml-auto">
-          {project.links.demo && (
-            <Button variant="ghost" size="sm" asChild className="p-1 text-brand-offwhite/60 hover:bg-transparent hover:text-brand-accent" title={`Open ${project.name}`}>
-              <Link href={project.links.demo} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name}`}>
-                <ExternalLink className="h-4 w-4" />
-              </Link>
-            </Button>
-          )}
-          {project.links.download && (
-            <Button variant="ghost" size="sm" asChild className="p-1 text-brand-offwhite/60 hover:bg-transparent hover:text-brand-accent" title="Download Release">
-              <Link href={project.links.download} target="_blank" rel="noopener noreferrer" aria-label={`Download ${project.name}`}>
-                <Download className="h-4 w-4" />
-              </Link>
-            </Button>
-          )}
-          {project.links.github && (
-            <Button variant="ghost" size="sm" asChild className="p-1 text-brand-offwhite/60 hover:bg-transparent hover:text-white" title="View Source on GitHub">
-              <Link href={project.links.github} target="_blank" rel="noopener noreferrer" aria-label={`View source code for ${project.name} on GitHub`}>
-                <Code2 className="h-4 w-4" />
-              </Link>
-            </Button>
-          )}
-        </div>
+        {primaryAction && (
+          <Button variant="outline" size="sm" asChild>
+            <a href={primaryAction.href} target="_blank" rel="noopener noreferrer">
+              <ActionIcon kind={primaryAction.kind} /> {primaryAction.label}
+            </a>
+          </Button>
+        )}
       </div>
-    </div>
+    </article>
   );
 }

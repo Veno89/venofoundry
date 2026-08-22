@@ -3,41 +3,100 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  
+
+  --color-brand-background: var(--background);
+  --color-brand-surface: var(--surface);
+  --color-brand-surface-hover: var(--surface-raised);
+  --color-brand-border: var(--border);
+  --color-brand-text-muted: var(--text-muted);
+
   --color-brand-primary: #8a0303;
-  --color-brand-accent: #cc0000;
+  --color-brand-accent: #ff7054;
   --color-brand-muted: #4a0d0d;
-  --color-brand-ember: #ff4d00;
+  --color-brand-ember: #ff9854;
   --color-brand-steel: #2e3034;
-  --color-brand-offwhite: #e0e0e0;
-  --color-brand-surface: #0a0a0c;
-  --color-brand-surface-hover: #121215;
-  --color-brand-border: #1f1f22;
+  --color-brand-offwhite: var(--foreground);
+  --color-brand-success: #8fd1a0;
+  --color-brand-warning: #ffc26d;
+  --color-brand-focus: #ff9854;
 
   --font-sans: var(--font-inter);
   --font-heading: var(--font-outfit);
 }
 
 :root {
-  --background: #050505;
-  --foreground: #e0e0e0;
+  --background: #070707;
+  --surface: #101113;
+  --surface-raised: #17181b;
+  --border: #34353a;
+  --foreground: #f1eee9;
+  --text-muted: #bdb9b3;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #8a0303;
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid #ff9854;
+  outline-offset: 3px;
 }
 
 /* Custom utilities for the forge aesthetic */
 @layer utilities {
   .text-glow {
-    text-shadow: 0 0 10px rgba(204, 0, 0, 0.5);
+    text-shadow: 0 0 18px rgba(255, 112, 84, 0.22);
   }
+
   .box-glow {
-    box-shadow: 0 0 15px rgba(204, 0, 0, 0.2);
+    box-shadow: 0 0 18px rgba(138, 3, 3, 0.22);
   }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    transform: translateY(-160%);
+    border: 1px solid var(--border);
+    background: var(--surface-raised);
+    color: var(--foreground);
+    padding: 0.75rem 1rem;
+    transition: transform 150ms ease;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
   .glass-panel {
-    @apply bg-brand-surface/80 backdrop-blur-md border border-brand-border;
+    @apply border border-brand-border bg-brand-surface/90 backdrop-blur-sm;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
