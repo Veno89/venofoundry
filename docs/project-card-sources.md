@@ -150,7 +150,7 @@ Last Verified: 2026-08-22
 * **Public Links**:
   - GitHub Repository: `https://github.com/Veno89/powersuit`
 * **Visual Asset**: `public/images/powersuit.png` (Authored project render of power suit with precision rifle)
-* **Known Discrepancies**: Was previously missing from the website. Added as a featured Forge game project.
+* **Known Discrepancies**: Was previously missing from the website. Added as a verified Forge game project.
 
 ---
 
@@ -163,12 +163,13 @@ Last Verified: 2026-08-22
   - `README.md` (15-minute trial, 25 auto-weapons with evolutions, 16 enemies, Supabase leaderboard)
   - `docs/PROGRESS.md`, `docs/ARCHITECTURE.md`
   - `package.json` (Phaser 3, Vite, Supabase, Netlify Functions)
-* **Status Source**: Complete browser-playable arena prototype with headless smoke test validation. Standardized status: `Prototype`.
+* **Status Source**: Complete browser-playable arena prototype with headless smoke test validation. Standardized status: `Prototype`; availability: `Open live application`.
 * **Technology Source**: Phaser 3, TypeScript, Vite, Vitest, Supabase, Netlify Functions, Tailwind CSS.
 * **Public Links**:
+  - Live App: `https://limbotrials.netlify.app/`
   - GitHub Repository: `https://github.com/Veno89/limbotrials`
 * **Visual Asset**: `public/images/limbo-trials.png` (Captured from the local Vite game on 2026-08-20.)
-* **Known Discrepancies**: Previously confused under generic "Everlasting Oblivion" card. Disambiguated into its distinct arena survival product identity.
+* **Known Discrepancies**: Previously confused under generic "Everlasting Oblivion" card. Disambiguated into its distinct arena survival product identity and selected for the Featured section.
 
 ---
 
