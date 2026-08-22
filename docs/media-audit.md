@@ -10,12 +10,12 @@ The portfolio only labels screenshots and captures according to what they show. 
 |---|---:|---|---|---|
 | `everlasting-oblivion.png` | 1440 × 900 | PNG | Contain | Private Descent development capture |
 | `everlasting-oblivion-hub.png` | 1440 × 900 | PNG | Contain | Main Everlasting Oblivion development capture |
-| `kvarterio.png` | 1440 × 900 | PNG | Contain | Private Kvarterio development capture |
+| `kvarterio.png` | 1440 × 900 | PNG | Contain | Kvarterio development capture |
 | `limbo-trials.png` | 1440 × 900 | PNG | Contain | Limbo Trial gameplay capture |
 | `powersuit.png` | 1280 × 720 | PNG | Cover | PowerSuit promotional render |
-| `skolskribenten.png` | 1440 × 900 | PNG | Contain | Private Skolskribenten development capture |
+| `skolskribenten.png` | 1440 × 900 | PNG | Contain | Skolskribenten development capture |
 | `vcloudrunner.jpg` | 1024 × 1024 | JPEG | Contain | Vcloudrunner development dashboard capture |
-| `vmenu.png` | 1105 × 756 | PNG | Contain | Private Vmenu development capture |
+| `vmenu.png` | 1105 × 756 | PNG | Contain | Vmenu development capture |
 | `vplayer.png` | 1363 × 958 | PNG | Contain | Public-beta VPlayer product screenshot |
 | `vviewer.png` | 2090 × 1117 | PNG | Contain | Live VViewer product screenshot |
 

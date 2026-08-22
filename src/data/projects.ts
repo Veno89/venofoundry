@@ -68,7 +68,7 @@ export interface Project {
   sortOrder?: number;
 }
 
-const lastVerified = '2026-08-21';
+const lastVerified = '2026-08-22';
 
 export const projects: Project[] = [
   // --- APPS & TOOLS ---
@@ -122,13 +122,13 @@ export const projects: Project[] = [
     type: 'App',
     category: 'Windows Application',
     status: 'Active Development',
-    availability: 'Private development build',
-    availabilityDetail: 'No public installer or repository is currently published.',
+    availability: 'Download public beta',
+    availabilityDetail: 'The unsigned Vmenu 1.2.0-beta.1-r9 Windows 11 x64 preview installer is available directly from this portfolio.',
     primaryAudience: 'Windows 11 users who prefer a local, keyboard-first launcher.',
     role: 'Independent builder',
     lastVerified,
-    shortDescription: 'A private, local-first Start menu replacement for 64-bit Windows 11 with a Quick Launch window, multi-tier search, and optional floating web and Steam panels.',
-    longDescription: 'Vmenu is a private, local-first Start menu and keyboard launcher for 64-bit Windows 11. It integrates with Windows Explorer via a native taskbar hook without altering system files or replacing the shell. Built on Tauri and Rust, it features Win32/UWP discovery, a centered Quick Launch window (Ctrl+Alt+Space), launch frequency ranking, custom Place rails, and optional floating web-search and Steam library panels.',
+    shortDescription: 'A local-first Start menu replacement for 64-bit Windows 11 with a Quick Launch window, multi-tier search, and optional floating web and Steam panels.',
+    longDescription: 'Vmenu is a local-first Start menu and keyboard launcher for 64-bit Windows 11. It integrates with Windows Explorer via a native taskbar hook without altering system files or replacing the shell. Built on Tauri and Rust, it features Win32/UWP discovery, a centered Quick Launch window (Ctrl+Alt+Space), launch frequency ranking, custom Place rails, and optional floating web-search and Steam library panels.',
     features: [
       'Native Windows Explorer taskbar integration via lightweight thread-specific hook DLL',
       'Deterministic multi-tier search with typo tolerance, acronym matching, and accent folding',
@@ -140,7 +140,9 @@ export const projects: Project[] = [
     tags: ['Tauri', 'Rust', 'Next.js', 'Windows COM', 'Desktop Launcher'],
     platforms: ['Windows 11 (64-bit)'],
     techStack: ['Rust', 'Tauri', 'Next.js', 'React', 'TypeScript', 'Windows Shell COM APIs', 'Tailwind CSS'],
-    links: {},
+    links: {
+      download: '/downloads/vmenu-1.2.0-beta.1-r9-windows-x64-setup.exe',
+    },
     image: '/images/vmenu.png',
     imageAlt: 'Vmenu application launcher showing the search bar, places rail, and launcher controls',
     imageFit: 'contain',
@@ -153,8 +155,8 @@ export const projects: Project[] = [
         fit: 'contain',
       },
     ],
-    limitations: ['Installers remain preview builds until the release checklist and signing work are complete.'],
-    nextMilestone: 'Complete release validation and signing before publishing installers.',
+    limitations: ['The preview installer is not digitally signed yet, so Windows may show a Microsoft Defender SmartScreen warning.'],
+    nextMilestone: 'Complete release validation and code signing before promoting the preview to a signed release.',
     featured: false,
     accent: '#3b82f6',
     sortOrder: 2,
@@ -254,8 +256,8 @@ export const projects: Project[] = [
     type: 'App',
     category: 'Web Application',
     status: 'Active Development',
-    availability: 'Private development build',
-    availabilityDetail: 'The application is in an advanced MVP and controlled-pilot stage, with no public portfolio CTA.',
+    availability: 'Open live application',
+    availabilityDetail: 'The public site and account entry are available at skolskribenten.com while the product remains in active development.',
     primaryAudience: 'Swedish teachers planning lessons and drafting school documentation.',
     role: 'Independent builder',
     lastVerified,
@@ -270,7 +272,9 @@ export const projects: Project[] = [
     tags: ['Next.js 14', 'TypeScript', 'Supabase', 'Claude AI', 'Stripe', 'Tailwind CSS'],
     platforms: ['Web (SaaS)'],
     techStack: ['Next.js 14', 'TypeScript', 'Supabase (Auth & Postgres)', 'Anthropic Claude API', 'Stripe', 'Tailwind CSS'],
-    links: {},
+    links: {
+      demo: 'https://skolskribenten.com/',
+    },
     image: '/images/skolskribenten.png',
     imageAlt: 'Skolskribenten teacher workspace and lesson planning interface',
     media: [
@@ -294,8 +298,8 @@ export const projects: Project[] = [
     type: 'App',
     category: 'Web Application',
     status: 'In Development',
-    availability: 'Private development build',
-    availabilityDetail: 'No public demo, installer, or repository is listed for this work-in-progress product.',
+    availability: 'Open live application',
+    availabilityDetail: 'The public Kvarterio website and interactive product demo are available at kvarterio.com.',
     primaryAudience: 'Swedish housing associations, joint-property associations, and property owners.',
     role: 'Independent builder',
     lastVerified,
@@ -309,7 +313,9 @@ export const projects: Project[] = [
     tags: ['Next.js', 'Prisma', 'PostgreSQL', 'Stripe', 'SaaS', 'Tailwind CSS'],
     platforms: ['Web (SaaS)'],
     techStack: ['Next.js', 'TypeScript', 'Prisma ORM', 'PostgreSQL', 'Stripe', 'Tailwind CSS', 'Nodemailer'],
-    links: {},
+    links: {
+      demo: 'https://kvarterio.com/',
+    },
     image: '/images/kvarterio.png',
     imageAlt: 'Kvarterio housing association member portal and administration overview',
     media: [
@@ -641,6 +647,10 @@ function isHttpUrl(value: string) {
   }
 }
 
+function isSiteLocalDownload(value: string) {
+  return /^\/downloads\/[a-z0-9][a-z0-9._-]*$/i.test(value);
+}
+
 export function validateProjectData(data: readonly Project[] = projects) {
   const errors: string[] = [];
   const ids = new Set<string>();
@@ -707,7 +717,8 @@ export function validateProjectData(data: readonly Project[] = projects) {
     }
 
     for (const [label, link] of Object.entries(project.links)) {
-      if (link && !isHttpUrl(link)) {
+      const isValidLocalDownload = label === 'download' && Boolean(link && isSiteLocalDownload(link));
+      if (link && !isHttpUrl(link) && !isValidLocalDownload) {
         errors.push(`Project ${project.id} has an invalid ${label} link.`);
       }
     }

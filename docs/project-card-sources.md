@@ -2,7 +2,7 @@
 
 This document provides the authoritative source-of-truth mapping between Veno Foundry project repositories, documentation, technology stacks, and website project cards.
 
-Last Verified: 2026-08-21
+Last Verified: 2026-08-22
 
 ---
 
@@ -36,11 +36,13 @@ Last Verified: 2026-08-21
   - `README.md` (Detailed Windows 11 Explorer hook architecture, multi-tier search engine, Quick Launch window, optional web-search and Steam surfaces)
   - `docs/architecture.md`, `docs/runtime-and-security-hardening.md`, `docs/ROADMAP.md`
   - `package.json` (v1.1.0) & `src-tauri/Cargo.toml`
-* **Status Source**: Under active private development with native Explorer DLL hooks and internal validation suites. Standardized status: `Active Development`.
+* **Status Source**: Under active development with native Explorer DLL hooks and internal validation suites. Standardized status: `Active Development`; availability: `Download public beta`.
 * **Technology Source**: Rust, Tauri, Next.js, React, TypeScript, Windows Shell COM APIs (`IShellLinkW`, `IPersistFile`), Tailwind CSS.
-* **Public Links**: None (Repository is private; no public download link is published).
+* **Public Links**:
+  - Windows x64 preview installer (`1.2.0-beta.1-r9`): `/downloads/vmenu-1.2.0-beta.1-r9-windows-x64-setup.exe`
+  - SHA-256: `5D9E1D8DDBC5966165743ABD170F582AE4EAFE459A8DCEB04E03CE31CB732B4E`
 * **Visual Asset**: `public/images/vmenu.png` (User-supplied Vmenu application screenshot.)
-* **Known Discrepancies**: Previously listed as a generic "Prototype" with `#` dead links. Reconciled with detailed native integration and search provider architecture.
+* **Known Discrepancies**: Previously listed as a generic "Prototype" with `#` dead links. Reconciled with detailed native integration and search provider architecture. The current preview installer is intentionally labeled unsigned until code signing is complete.
 
 ---
 
@@ -92,9 +94,10 @@ Last Verified: 2026-08-21
   - `docs/roadmap.md`, `docs/ai-governance.md`, `docs/done.md`
 * **Status Source**: Advanced MVP / controlled-pilot stage with live planning workspace and Supabase Auth. Standardized status: `Active Development`.
 * **Technology Source**: Next.js 14 App Router, TypeScript, Tailwind CSS, Supabase (Auth & Postgres), Stripe, Anthropic Claude API, Zod.
-* **Public Links**: None (Private repository).
+* **Public Links**:
+  - Live App: `https://skolskribenten.com/`
 * **Visual Asset**: `public/images/skolskribenten.png` (Captured from the local Next.js application on 2026-08-20.)
-* **Known Discrepancies**: Was previously missing from the website. Added as a verified private SaaS project.
+* **Known Discrepancies**: Was previously missing from the website. Added as a verified SaaS project with a public site and private repository.
 
 ---
 
@@ -109,9 +112,10 @@ Last Verified: 2026-08-21
   - `package.json` (Next.js, Prisma, PostgreSQL, Stripe, Nodemailer)
 * **Status Source**: Advanced MVP with multi-tenant architecture, booking, and document modules. Standardized status: `In Development`.
 * **Technology Source**: Next.js, React, TypeScript, Prisma ORM, PostgreSQL, Stripe, Nodemailer, Tailwind CSS.
-* **Public Links**: None (Private repository).
+* **Public Links**:
+  - Live App: `https://kvarterio.com/`
 * **Visual Asset**: `public/images/kvarterio.png` (Captured from the local Next.js application on 2026-08-20.)
-* **Known Discrepancies**: Was previously missing from the website. Added as an active SaaS project.
+* **Known Discrepancies**: Was previously missing from the website. Added as an active SaaS project with a public site and private repository.
 
 ---
 
